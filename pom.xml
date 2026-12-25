@@ -34,6 +34,7 @@
         <logback.version>1.6.10</logback.version>
         <!-- 覆盖 Spring Boot 4.0.11 管理的 jackson-bom（tools.jackson 3.1.9）：修复 CVE-2026-142546 / CVE-2026-150521 / CVE-2026-142547 -->
         <jackson-bom.version>3.1.10</jackson-bom.version>
+        <mybatis.version>4.0.1</mybatis.version>
     </properties>
 
     <dependencyManagement>
@@ -47,6 +48,11 @@
                 <groupId>org.json</groupId>
                 <artifactId>json</artifactId>
                 <version>${json.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
