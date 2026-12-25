@@ -24,7 +24,5 @@ public interface DeptMapper {
     @Select("select * from dept where status = 1")
     List<Dept> list();
 
-    List<Dept> listPage(String name, Integer status, Integer offset, Integer pageSize);
-
-    long countByNameAndStatus(String name, Integer status);
+    List<Dept> listByDTO(String name, Integer status);
 }

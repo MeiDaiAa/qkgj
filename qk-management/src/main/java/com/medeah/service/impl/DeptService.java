@@ -1,5 +1,7 @@
 package com.medeah.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.medeah.common.PageResult;
 import com.medeah.common.Result;
 import com.medeah.entity.Dept;
@@ -56,12 +58,10 @@ public class DeptService implements IDeptService {
 
     @Override
     public Result<PageResult<Dept>> listByDTO(String name, Integer status, Integer page, Integer pageSize) {
-        int offset = (page - 1) * pageSize;
-        return Result.success(
-                PageResult.of(
-                        deptMapper.countByNameAndStatus(name, status),
-                        deptMapper.listPage(name, status, offset, pageSize)
-                )
-        );
+        PageHelper.startPage(page, pageSize);
+
+        Page<Dept> pageInfo = (Page<Dept>) deptMapper.listByDTO(name, status);
+
+        return Result.success(PageResult.of(pageInfo.getTotal(), pageInfo.getResult()));
     }
 }

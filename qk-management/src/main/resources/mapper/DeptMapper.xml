@@ -18,7 +18,7 @@
         </set>
         WHERE id = #{id}
     </update>
-    <select id="listPage" resultType="com.medeah.entity.Dept">
+    <select id="listByDTO" resultType="com.medeah.entity.Dept">
         SELECT *
         FROM dept
         <where>
@@ -29,19 +29,6 @@
                 AND status = #{status}
             </if>
         </where>
-        limit #{offset}, #{pageSize}
-
-    </select>
-    <select id="countByNameAndStatus" resultType="java.lang.Long">
-        SELECT COUNT(*)
-        FROM dept
-        <where>
-            <if test="name != null and name != ''">
-                AND name like CONCAT('%', #{name}, '%')
-            </if>
-            <if test="status != null">
-                AND status = #{status}
-            </if>
-        </where>
+        ORDER BY update_time DESC
     </select>
 </mapper>
